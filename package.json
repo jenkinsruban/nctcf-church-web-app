@@ -1,0 +1,7 @@
+{
+  "name": "nctcf-church-web-app",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^10.6.4"
+  }
+}
