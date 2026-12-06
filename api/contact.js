@@ -1,5 +1,8 @@
 const nodemailer = require('nodemailer');
 
+const SENDER_EMAIL = 'office@nctcf.org';
+const CONTACT_RECIPIENT = 'unitedbodyofjesus@gmail.com';
+
 function jsonResponse(res, statusCode, body) {
     res.status(statusCode).json(body);
 }
@@ -10,7 +13,7 @@ module.exports = async function handler(req, res) {
         return jsonResponse(res, 405, { error: 'Method not allowed.' });
     }
 
-    const requiredVariables = ['ZOHO_SMTP_USER', 'ZOHO_SMTP_PASS'];
+    const requiredVariables = ['ZOHO_SMTP_PASS'];
     const missingVariables = requiredVariables.filter((name) => !process.env[name]);
 
     if (missingVariables.length > 0) {
@@ -40,7 +43,7 @@ module.exports = async function handler(req, res) {
         port: Number(process.env.ZOHO_SMTP_PORT || 587),
         secure: false,
         auth: {
-            user: process.env.ZOHO_SMTP_USER,
+            user: SENDER_EMAIL,
             pass: process.env.ZOHO_SMTP_PASS
         }
     });
@@ -61,8 +64,8 @@ module.exports = async function handler(req, res) {
 
     try {
         await transporter.sendMail({
-            from: `"Website Contact Form" <${process.env.ZOHO_SMTP_USER}>`,
-            to: process.env.ZOHO_CONTACT_TO || 'unitedbodyofjesus@gmail.com',
+            from: `"Website Contact Form" <${SENDER_EMAIL}>`,
+            to: CONTACT_RECIPIENT,
             replyTo: email,
             subject: `Website Contact: ${subject}`,
             text: emailBody
